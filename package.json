@@ -1,17 +1,17 @@
 {
-  "name": "@swyxio/llm-progress-events",
+  "name": "@swyxio/agent-proxy",
   "version": "0.1.0",
-  "description": "Normalize long-running LLM provider streams into honest progress stages.",
+  "description": "Normalize long-running agent and LLM streams into honest progress events.",
   "type": "module",
   "license": "MIT",
   "author": "swyx <swyx@swyx.io>",
-  "homepage": "https://github.com/swyxio/llm-progress-events#readme",
+  "homepage": "https://github.com/swyxio/agent-proxy#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/swyxio/llm-progress-events.git"
+    "url": "git+https://github.com/swyxio/agent-proxy.git"
   },
   "bugs": {
-    "url": "https://github.com/swyxio/llm-progress-events/issues"
+    "url": "https://github.com/swyxio/agent-proxy/issues"
   },
   "keywords": [
     "llm",
@@ -29,7 +29,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./skill": "./skills/llm-progress-events/SKILL.md"
+    "./skill": "./skills/agent-proxy/SKILL.md"
   },
   "files": [
     "dist",

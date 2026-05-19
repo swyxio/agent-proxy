@@ -1,15 +1,15 @@
-# @swyxio/llm-progress-events
+# @swyxio/agent-proxy
 
-Normalize long-running LLM provider streams into honest progress stages.
+Normalize long-running agent and LLM streams into honest progress events.
 
 This package extracts the useful part of the SoloChat long-running operation UX work: a small provider-event bridge that turns provider-specific streaming events into a stable `OperationStage` contract for your UI.
 
-It is intentionally not an SDK wrapper. Bring your own OpenAI, xAI, Gemini, Featherless, Ollama, or custom stream client; this library helps translate the raw stream into user-visible progress.
+It is intentionally thin enough to sit inside an agent proxy. Bring your own OpenAI, xAI, Gemini, Featherless, Ollama, or custom stream client; this library helps translate raw provider streams, hosted tool calls, reasoning, retries, and workflow loops into user-visible progress.
 
 ## Install
 
 ```bash
-npm install @swyxio/llm-progress-events
+npm install @swyxio/agent-proxy
 ```
 
 ## Why
@@ -26,7 +26,7 @@ The rule is simple: show real provider events first, synthesize conservative mil
 
 ```ts
 import OpenAI from "openai";
-import { createProviderStageTracker } from "@swyxio/llm-progress-events";
+import { createProviderStageTracker } from "@swyxio/agent-proxy";
 
 const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 const stages = createProviderStageTracker({
@@ -55,7 +55,7 @@ for await (const event of stream) {
 ## Chat Completions
 
 ```ts
-import { createProviderStageTracker, normalizeChatCompletionChunk } from "@swyxio/llm-progress-events";
+import { createProviderStageTracker, normalizeChatCompletionChunk } from "@swyxio/agent-proxy";
 
 const stages = createProviderStageTracker({ provider: "featherless", model: "Qwen/Qwen3-8B" });
 
@@ -71,7 +71,7 @@ for await (const chunk of providerStream) {
 ## Gemini
 
 ```ts
-import { createProviderStageTracker, normalizeGeminiChunk } from "@swyxio/llm-progress-events";
+import { createProviderStageTracker, normalizeGeminiChunk } from "@swyxio/agent-proxy";
 
 const stages = createProviderStageTracker({ provider: "gemini", model: "gemini-3.1-pro-preview" });
 const seen = new Set<string>();
@@ -88,7 +88,7 @@ for await (const chunk of geminiSseChunks) {
 Use snapshots to render progress bars, elapsed time, estimates, latest stage, and expandable history.
 
 ```ts
-import { operationSnapshot } from "@swyxio/llm-progress-events";
+import { operationSnapshot } from "@swyxio/agent-proxy";
 
 const snapshot = operationSnapshot({
   id: "op_123",
@@ -106,7 +106,7 @@ const snapshot = operationSnapshot({
 This package ships a reusable Codex skill at:
 
 ```txt
-skills/llm-progress-events/SKILL.md
+skills/agent-proxy/SKILL.md
 ```
 
 Use it as the implementation standard when adding long-running LLM UX to an app.
@@ -122,5 +122,5 @@ npm publish --access public
 Suggested repo:
 
 ```bash
-gh repo create swyxio/llm-progress-events --public --source=. --remote=origin --push
+gh repo create swyxio/agent-proxy --public --source=. --remote=origin --push
 ```

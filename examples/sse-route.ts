@@ -1,4 +1,4 @@
-import { createProviderStageTracker, normalizeChatCompletionChunk } from "@swyxio/llm-progress-events";
+import { createProviderStageTracker, normalizeChatCompletionChunk } from "@swyxio/agent-proxy";
 
 export async function streamChatToSse(res: { write: (chunk: string) => void }, providerStream: AsyncIterable<unknown>) {
   const stages = createProviderStageTracker({

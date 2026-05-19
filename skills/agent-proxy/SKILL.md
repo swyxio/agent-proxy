@@ -1,11 +1,11 @@
 ---
-name: llm-progress-events
-description: Use when adding normalized progress stages for long-running LLM calls, hosted search, tool loops, reasoning streams, provider queues, retries, cancellation, and SSE operation UX.
+name: agent-proxy
+description: Use when adding normalized progress stages for long-running agents, LLM calls, hosted search, tool loops, reasoning streams, provider queues, retries, cancellation, and SSE operation UX.
 ---
 
-# LLM Progress Events
+# Agent Proxy
 
-Use this skill to make long-running LLM work observable without pretending to know more than the provider reveals.
+Use this skill to make long-running agent and LLM work observable without pretending to know more than the provider reveals.
 
 ## Standard
 
@@ -48,7 +48,7 @@ Use heartbeats only when no real provider event has arrived for a quiet interval
 
 ## Implementation Steps
 
-1. Add `@swyxio/llm-progress-events`.
+1. Add `@swyxio/agent-proxy`.
 2. Create a provider stage tracker with `{ provider, model, startedAt }`.
 3. Emit `stage` events to the frontend via SSE, WebSocket, or your existing stream protocol.
 4. Append stage events into the active operation state.
