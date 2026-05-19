@@ -48,7 +48,7 @@ Use heartbeats only when no real provider event has arrived for a quiet interval
 
 ## Implementation Steps
 
-1. Add `@swyxio/agent-proxy`.
+1. Add `agent-proxy-kit`.
 2. Create a provider stage tracker with `{ provider, model, startedAt }`.
 3. Emit `stage` events to the frontend via SSE, WebSocket, or your existing stream protocol.
 4. Append stage events into the active operation state.

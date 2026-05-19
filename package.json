@@ -1,17 +1,17 @@
 {
-  "name": "@swyxio/agent-proxy",
+  "name": "agent-proxy-kit",
   "version": "0.1.0",
   "description": "Normalize long-running agent and LLM streams into honest progress events.",
   "type": "module",
   "license": "MIT",
   "author": "swyx <swyx@swyx.io>",
-  "homepage": "https://github.com/swyxio/agent-proxy#readme",
+  "homepage": "https://github.com/swyxio/agent-proxy-kit#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/swyxio/agent-proxy.git"
+    "url": "git+https://github.com/swyxio/agent-proxy-kit.git"
   },
   "bugs": {
-    "url": "https://github.com/swyxio/agent-proxy/issues"
+    "url": "https://github.com/swyxio/agent-proxy-kit/issues"
   },
   "keywords": [
     "llm",

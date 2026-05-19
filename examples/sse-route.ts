@@ -1,4 +1,4 @@
-import { createProviderStageTracker, normalizeChatCompletionChunk } from "@swyxio/agent-proxy";
+import { createProviderStageTracker, normalizeChatCompletionChunk } from "agent-proxy-kit";
 
 export async function streamChatToSse(res: { write: (chunk: string) => void }, providerStream: AsyncIterable<unknown>) {
   const stages = createProviderStageTracker({

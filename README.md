@@ -1,4 +1,4 @@
-# @swyxio/agent-proxy
+# agent-proxy-kit
 
 Normalize long-running agent and LLM streams into honest progress events.
 
@@ -9,7 +9,7 @@ It is intentionally thin enough to sit inside an agent proxy. Bring your own Ope
 ## Install
 
 ```bash
-npm install @swyxio/agent-proxy
+npm install agent-proxy-kit
 ```
 
 ## Why
@@ -26,7 +26,7 @@ The rule is simple: show real provider events first, synthesize conservative mil
 
 ```ts
 import OpenAI from "openai";
-import { createProviderStageTracker } from "@swyxio/agent-proxy";
+import { createProviderStageTracker } from "agent-proxy-kit";
 
 const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 const stages = createProviderStageTracker({
@@ -55,7 +55,7 @@ for await (const event of stream) {
 ## Chat Completions
 
 ```ts
-import { createProviderStageTracker, normalizeChatCompletionChunk } from "@swyxio/agent-proxy";
+import { createProviderStageTracker, normalizeChatCompletionChunk } from "agent-proxy-kit";
 
 const stages = createProviderStageTracker({ provider: "featherless", model: "Qwen/Qwen3-8B" });
 
@@ -71,7 +71,7 @@ for await (const chunk of providerStream) {
 ## Gemini
 
 ```ts
-import { createProviderStageTracker, normalizeGeminiChunk } from "@swyxio/agent-proxy";
+import { createProviderStageTracker, normalizeGeminiChunk } from "agent-proxy-kit";
 
 const stages = createProviderStageTracker({ provider: "gemini", model: "gemini-3.1-pro-preview" });
 const seen = new Set<string>();
@@ -88,7 +88,7 @@ for await (const chunk of geminiSseChunks) {
 Use snapshots to render progress bars, elapsed time, estimates, latest stage, and expandable history.
 
 ```ts
-import { operationSnapshot } from "@swyxio/agent-proxy";
+import { operationSnapshot } from "agent-proxy-kit";
 
 const snapshot = operationSnapshot({
   id: "op_123",
@@ -122,5 +122,5 @@ npm publish --access public
 Suggested repo:
 
 ```bash
-gh repo create swyxio/agent-proxy --public --source=. --remote=origin --push
+gh repo create swyxio/agent-proxy-kit --public --source=. --remote=origin --push
 ```

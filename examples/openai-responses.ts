@@ -1,5 +1,5 @@
 import OpenAI from "openai";
-import { createProviderStageTracker } from "@swyxio/agent-proxy";
+import { createProviderStageTracker } from "agent-proxy-kit";
 
 const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 const startedAt = Date.now();
