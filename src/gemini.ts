@@ -2,15 +2,15 @@ import type { GeminiStreamChunk, OperationStage } from "./types.js";
 import type { ProviderStageTracker } from "./provider-stage-tracker.js";
 import { compactText } from "./utils.js";
 
-export function geminiMetadataStage(
+export function* geminiMetadataStages(
   parsed: GeminiStreamChunk = {},
   stages: ProviderStageTracker,
   seen = new Set<string>()
-): OperationStage | null {
+): Generator<OperationStage> {
   const groundingQueries = parsed.groundingMetadata?.webSearchQueries || parsed.candidates?.[0]?.groundingMetadata?.webSearchQueries || [];
   if (groundingQueries.length && !seen.has("grounding")) {
     seen.add("grounding");
-    return stages.custom("Google Search grounding returned", {
+    yield stages.custom("Google Search grounding returned", {
       preview: groundingQueries.slice(0, 2).map((query) => `"${compactText(query, 60)}"`).join(", "),
       tool: "google_search",
       status: "completed"
@@ -20,7 +20,7 @@ export function geminiMetadataStage(
   const groundingChunks = parsed.groundingMetadata?.groundingChunks || parsed.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
   if (groundingChunks.length && !seen.has("grounding-chunks")) {
     seen.add("grounding-chunks");
-    return stages.custom("Grounding sources received", {
+    yield stages.custom("Grounding sources received", {
       preview: `${groundingChunks.length} source${groundingChunks.length === 1 ? "" : "s"}`,
       tool: "google_search",
       status: "completed"
@@ -31,7 +31,7 @@ export function geminiMetadataStage(
   if (urlMetadata.length && !seen.has("url-context")) {
     seen.add("url-context");
     const successful = urlMetadata.filter((item) => /success/i.test(String(item.urlRetrievalStatus || item.retrievalStatus || ""))).length;
-    return stages.custom("URL context retrieved", {
+    yield stages.custom("URL context retrieved", {
       preview: `${successful || urlMetadata.length}/${urlMetadata.length} URL${urlMetadata.length === 1 ? "" : "s"}`,
       tool: "url_context",
       status: "completed"
@@ -41,12 +41,21 @@ export function geminiMetadataStage(
   const finishReason = parsed.candidates?.[0]?.finishReason;
   if (finishReason && finishReason !== "STOP" && !seen.has(`finish:${finishReason}`)) {
     seen.add(`finish:${finishReason}`);
-    return stages.custom("Gemini finish warning", {
+    yield stages.custom("Gemini finish warning", {
       preview: compactText(finishReason),
       status: finishReason === "MAX_TOKENS" ? "completed" : "error"
     });
   }
+}
 
+export function geminiMetadataStage(
+  parsed: GeminiStreamChunk = {},
+  stages: ProviderStageTracker,
+  seen = new Set<string>()
+): OperationStage | null {
+  for (const stage of geminiMetadataStages(parsed, stages, seen)) {
+    return stage;
+  }
   return null;
 }
 
@@ -89,6 +98,7 @@ export function* normalizeGeminiChunk(
     const stage = stages.usage(parsed.usageMetadata);
     if (stage) yield { type: "stage" as const, stage };
   }
-  const metadataStage = geminiMetadataStage(parsed, stages, seen);
-  if (metadataStage) yield { type: "stage" as const, stage: metadataStage };
+  for (const metadataStage of geminiMetadataStages(parsed, stages, seen)) {
+    yield { type: "stage" as const, stage: metadataStage };
+  }
 }
